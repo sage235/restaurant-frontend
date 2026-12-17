@@ -11,6 +11,8 @@ import PhoneLoginPage from '@/modules/auth/pages/PhoneLoginPage'
 import VerifyOtpPage from '@/modules/auth/pages/VerifyOtpPage'
 import ComingSoonPage from '@/components/shared/ComingSoonPage'
 import NotFoundPage from '@/components/shared/NotFoundPage'
+import CheckoutPage from '@/modules/customer/pages/CheckoutPage'
+import OrderPlacedPage from '@/modules/customer/pages/OrderPlacedPage'
 
 export const router = createBrowserRouter([
   {
