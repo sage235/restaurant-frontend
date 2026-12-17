@@ -29,6 +29,9 @@ export default function CustomerLayout() {
             <NavLink to="/menu" className="hover:text-paprika">
               Menu
             </NavLink>
+                        <NavLink to="/track" className="hover:text-paprika">
+              Track order
+            </NavLink>
             {!isAuthenticated ? (
               <Link to="/login" className="underline hover:text-paprika">
                 Sign in
