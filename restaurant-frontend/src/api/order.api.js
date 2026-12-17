@@ -1,5 +1,14 @@
 import client from '@/api/client'
 
-// Public endpoint. If a token is present the backend links the order to that account;
-// otherwise guestName and guestPhone are required.
+const withGuest = (guestPhone) => (guestPhone ? { params: { guestPhone } } : undefined)
+
 export const createOrder = (payload) => client.post('/orders', payload).then((r) => r.data)
+
+// guestPhone is how a guest proves the order is theirs; a signed-in customer needs none.
+export const getOrder = (id, guestPhone) => client.get(`/orders/${id}`, withGuest(guestPhone)).then((r) => r.data)
+
+export const cancelOrder = (id, guestPhone) =>
+  client.patch(`/orders/${id}/cancel`, null, withGuest(guestPhone)).then((r) => r.data)
+
+export const lookupGuestOrder = (orderNumber, phone) =>
+  client.get('/orders/guest-lookup', { params: { orderNumber, phone } }).then((r) => r.data)
