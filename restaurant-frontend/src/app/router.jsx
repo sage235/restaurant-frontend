@@ -13,6 +13,8 @@ import ComingSoonPage from '@/components/shared/ComingSoonPage'
 import NotFoundPage from '@/components/shared/NotFoundPage'
 import CheckoutPage from '@/modules/customer/pages/CheckoutPage'
 import OrderPlacedPage from '@/modules/customer/pages/OrderPlacedPage'
+import OrderTrackingPage from '@/modules/customer/pages/OrderTrackingPage'
+import GuestLookupPage from '@/modules/customer/pages/GuestLookupPage'
 
 export const router = createBrowserRouter([
   {
