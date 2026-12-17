@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ToastViewport from '@/components/ui/Toast'
+import WebSocketProvider from '@/realtime/WebSocketProvider'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -10,7 +11,7 @@ const queryClient = new QueryClient({
 export default function Providers({ children }) {
   return (
     <QueryClientProvider client={queryClient}>
-      {children}
+      <WebSocketProvider>{children}</WebSocketProvider>
       <ToastViewport />
     </QueryClientProvider>
   )
