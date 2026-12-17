@@ -1,16 +1,30 @@
 import { createBrowserRouter } from 'react-router-dom'
 import RoleRoute from '@/app/guards/RoleRoute'
+import CustomerLayout from '@/components/layout/CustomerLayout'
 import { ROLES } from '@/constants/roles'
 import HomePage from '@/modules/customer/pages/HomePage'
+import MenuPage from '@/modules/customer/pages/MenuPage'
+import MenuItemPage from '@/modules/customer/pages/MenuItemPage'
+import CartPage from '@/modules/customer/pages/CartPage'
+import QrLandingPage from '@/modules/customer/pages/QrLandingPage'
 import PhoneLoginPage from '@/modules/auth/pages/PhoneLoginPage'
 import VerifyOtpPage from '@/modules/auth/pages/VerifyOtpPage'
 import ComingSoonPage from '@/components/shared/ComingSoonPage'
 import NotFoundPage from '@/components/shared/NotFoundPage'
 
-// Kitchen and server screens are role-exclusive on purpose: the backend only lets
-// KITCHEN start/finish an order and only SERVER serve one, so a manager couldn't act there.
 export const router = createBrowserRouter([
-  { path: '/', element: <HomePage /> },
+  {
+    element: <CustomerLayout />,
+    children: [
+      { path: '/', element: <HomePage /> },
+      { path: '/menu', element: <MenuPage /> },
+      { path: '/menu/:id', element: <MenuItemPage /> },
+      { path: '/cart', element: <CartPage /> },
+      { path: '/checkout', element: <ComingSoonPage title="Checkout" /> }, // step 4
+    ],
+  },
+  { path: '/t/:token', element: <QrLandingPage /> },
+
   { path: '/login', element: <PhoneLoginPage /> },
   { path: '/verify', element: <VerifyOtpPage /> },
 
