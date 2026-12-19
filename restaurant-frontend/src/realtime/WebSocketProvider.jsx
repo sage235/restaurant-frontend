@@ -16,12 +16,12 @@ export default function WebSocketProvider({ children }) {
     if (!client?.connected || subs.current.has(destination)) return
     subs.current.set(
       destination,
-      client.subscribe(destination, (message) => {
+            client.subscribe(destination, (message) => {
         let payload
         try {
           payload = JSON.parse(message.body)
         } catch {
-          return
+          payload = message.body // some topics (kitchen, manager, server) send plain text
         }
         handlers.current.get(destination)?.forEach((callback) => callback(payload))
       }),
