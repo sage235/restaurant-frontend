@@ -57,4 +57,6 @@ export const router = createBrowserRouter([
 
       { path: '/orders/:id', element: <OrderTrackingPage /> },
       { path: '/track', element: <GuestLookupPage /> },
+
+ { path: '/orders/:id/pay', element: <PaymentPage /> },
 ])
