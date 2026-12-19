@@ -30,6 +30,7 @@ export const router = createBrowserRouter([
       { path: '/cart', element: <CartPage /> },
       { path: '/checkout', element: <ComingSoonPage title="Checkout" /> }, // step 
       { path: '/kitchen', element: <KitchenBoardPage /> }
+      { path: '/server', element: <ServerPage /> }
     ],
   },
 
