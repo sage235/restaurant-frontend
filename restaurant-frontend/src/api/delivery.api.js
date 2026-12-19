@@ -5,3 +5,7 @@ export const getDeliveryCode = (orderId, guestPhone) =>
   client
     .get(`/orders/${orderId}/delivery-code`, guestPhone ? { params: { guestPhone } } : undefined)
     .then((r) => r.data.code)
+
+export const listMyDeliveries = () => client.get('/deliveries/mine').then((r) => r.data)
+export const acceptDelivery = (id) => client.patch(`/deliveries/${id}/accept`).then((r) => r.data)
+export const confirmDelivery = ({ id, code }) => client.patch(`/deliveries/${id}/confirm`, { code }).then((r) => r.data)
