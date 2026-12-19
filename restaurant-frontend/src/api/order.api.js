@@ -16,3 +16,6 @@ export const lookupGuestOrder = (orderNumber, phone) =>
 export const listOrdersByStatus = (status) => client.get('/orders', { params: { status } }).then((r) => r.data)
 export const startPreparing = (id) => client.patch(`/orders/${id}/start-preparing`).then((r) => r.data)
 export const markReady = (id) => client.patch(`/orders/${id}/ready`).then((r) => r.data)
+
+export const serveOrder = (id) => client.patch(`/orders/${id}/serve`).then((r) => r.data)
+export const pickUpOrder = (id) => client.patch(`/orders/${id}/pick-up`).then((r) => r.data)
