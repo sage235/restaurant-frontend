@@ -13,6 +13,8 @@ import { ORDER_TYPE_LABELS } from '@/constants/orderStatus'
 import { useOrderTracking } from '@/hooks/useOrderTracking'
 import { toast } from '@/store/toast.store'
 import { formatPrice } from '@/utils/format'
+import DeliveryCodeCard from '@/modules/customer/components/DeliveryCodeCard'
+import PaymentNotice from '@/modules/customer/components/PaymentNotice'
 
 function useNow(intervalMs) {
   const [now, setNow] = useState(() => Date.now())
