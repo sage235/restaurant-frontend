@@ -34,6 +34,12 @@ export function useOrderTracking(orderId, initialOrder) {
   const order = query.data
   const { refetch } = query
 
+   const { status: socketStatus, connectionCount } = useTopic(order ? topics.order(orderId) : null, (payload) => {
+    setLastMessage(payload.message)
+    queryClient.invalidateQueries({ queryKey })
+    queryClient.invalidateQueries({ queryKey: ['delivery-code', String(orderId)] })
+  })
+
   const { status: socketStatus, connectionCount } = useTopic(order ? topics.order(orderId) : null, (payload) => {
     setLastMessage(payload.message)
     queryClient.invalidateQueries({ queryKey })
