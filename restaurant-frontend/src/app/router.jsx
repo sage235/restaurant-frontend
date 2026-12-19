@@ -17,6 +17,8 @@ import OrderTrackingPage from '@/modules/customer/pages/OrderTrackingPage'
 import GuestLookupPage from '@/modules/customer/pages/GuestLookupPage'
 import PaymentPage from '@/modules/customer/pages/PaymentPage'
 import KitchenBoardPage from '@/modules/kitchen/pages/KitchenBoardPage'
+import ServerPage from '@/modules/server/pages/ServerPage'
+import DriverPage from '@/modules/driver/pages/DriverPage'
 
 export const router = createBrowserRouter([
   {
