@@ -185,5 +185,8 @@ export default function OrderTrackingPage() {
     )
   }
 
+   Order <b className="text-ink">{order.orderNumber}</b> · {ORDER_TYPE_LABELS[order.orderType]}
+            {order.tableNumber ? ` · Table ${order.tableNumber}` : ''}
+
   return <main className="mx-auto max-w-2xl px-5 pb-10 pt-8">{body}</main>
 }
