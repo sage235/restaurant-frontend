@@ -16,6 +16,9 @@ import { formatPrice } from '@/utils/format'
 import DeliveryCodeCard from '@/modules/customer/components/DeliveryCodeCard'
 import PaymentNotice from '@/modules/customer/components/PaymentNotice'
 
+ <PaymentNotice order={order} />
+        {order.orderType === 'DELIVERY' && order.status === 'READY' && <DeliveryCodeCard orderId={order.id} />}
+
 function useNow(intervalMs) {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
