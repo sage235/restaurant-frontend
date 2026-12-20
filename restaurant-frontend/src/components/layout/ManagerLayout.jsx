@@ -13,6 +13,11 @@ const NAV = [
   { to: '/manager/pending', label: 'Pending orders', badge: true },
   { to: '/manager/orders', label: 'Orders' },
   { to: '/manager/deliveries', label: 'Deliveries' },
+  { to: '/manager/menu', label: 'Menu' },
+  { to: '/manager/inventory', label: 'Inventory' },
+  { to: '/manager/tables', label: 'Tables' },
+  { to: '/manager/staff', label: 'Staff' },
+  { to: '/manager/activity', label: 'Activity log' },
 ]
 
 export default function ManagerLayout() {
