@@ -79,8 +79,10 @@ export const router = createBrowserRouter([
  { path: '/orders/:id/pay', element: <PaymentPage /> },
 
   {
+    {
     element: <RoleRoute roles={[ROLES.MANAGER]} />,
     children: [
+      { path: '/manager/tables/print', element: <QrPrintPage /> },
       {
         element: <ManagerLayout />,
         children: [
@@ -88,6 +90,11 @@ export const router = createBrowserRouter([
           { path: '/manager/pending', element: <PendingOrdersPage /> },
           { path: '/manager/orders', element: <OrdersPage /> },
           { path: '/manager/deliveries', element: <DeliveriesPage /> },
+          { path: '/manager/menu', element: <MenuManagementPage /> },
+          { path: '/manager/inventory', element: <InventoryPage /> },
+          { path: '/manager/tables', element: <TablesPage /> },
+          { path: '/manager/staff', element: <StaffPage /> },
+          { path: '/manager/activity', element: <ActivityLogPage /> },
         ],
       },
     ],
