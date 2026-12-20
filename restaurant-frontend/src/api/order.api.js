@@ -19,3 +19,7 @@ export const markReady = (id) => client.patch(`/orders/${id}/ready`).then((r) =>
 
 export const serveOrder = (id) => client.patch(`/orders/${id}/serve`).then((r) => r.data)
 export const pickUpOrder = (id) => client.patch(`/orders/${id}/pick-up`).then((r) => r.data)
+
+export const confirmOrder = (id) => client.patch(`/orders/${id}/confirm`).then((r) => r.data)
+export const rejectOrder = (id) => client.patch(`/orders/${id}/reject`).then((r) => r.data)
+export const completeOrder = (id) => client.patch(`/orders/${id}/complete`).then((r) => r.data)
