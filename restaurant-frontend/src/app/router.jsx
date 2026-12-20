@@ -71,4 +71,19 @@ export const router = createBrowserRouter([
       { path: '/track', element: <GuestLookupPage /> },
 
  { path: '/orders/:id/pay', element: <PaymentPage /> },
+
+  {
+    element: <RoleRoute roles={[ROLES.MANAGER]} />,
+    children: [
+      {
+        element: <ManagerLayout />,
+        children: [
+          { path: '/manager', element: <DashboardPage /> },
+          { path: '/manager/pending', element: <PendingOrdersPage /> },
+          { path: '/manager/orders', element: <OrdersPage /> },
+          { path: '/manager/deliveries', element: <DeliveriesPage /> },
+        ],
+      },
+    ],
+  },
 ])
