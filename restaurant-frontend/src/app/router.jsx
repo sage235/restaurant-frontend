@@ -19,6 +19,11 @@ import PaymentPage from '@/modules/customer/pages/PaymentPage'
 import KitchenBoardPage from '@/modules/kitchen/pages/KitchenBoardPage'
 import ServerPage from '@/modules/server/pages/ServerPage'
 import DriverPage from '@/modules/driver/pages/DriverPage'
+import ManagerLayout from '@/components/layout/ManagerLayout'
+import DashboardPage from '@/modules/manager/pages/DashboardPage'
+import PendingOrdersPage from '@/modules/manager/pages/PendingOrdersPage'
+import OrdersPage from '@/modules/manager/pages/OrdersPage'
+import DeliveriesPage from '@/modules/manager/pages/DeliveriesPage'
 
 export const router = createBrowserRouter([
   {
