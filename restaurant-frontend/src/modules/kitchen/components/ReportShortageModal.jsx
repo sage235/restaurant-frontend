@@ -35,6 +35,11 @@ export default function ReportShortageModal({ open, onClose }) {
     onError: (e) => toast.error(getErrorMessage(e)),
   })
 
+    const refreshMenu = () => {
+    queryClient.invalidateQueries({ queryKey: ['menu-items'] })
+    queryClient.invalidateQueries({ queryKey: ['inventory'] })
+  }
+
   const restock = useMutation({
     mutationFn: restockItem,
     onSuccess: () => {
