@@ -24,6 +24,12 @@ import DashboardPage from '@/modules/manager/pages/DashboardPage'
 import PendingOrdersPage from '@/modules/manager/pages/PendingOrdersPage'
 import OrdersPage from '@/modules/manager/pages/OrdersPage'
 import DeliveriesPage from '@/modules/manager/pages/DeliveriesPage'
+import MenuManagementPage from '@/modules/manager/pages/MenuManagementPage'
+import InventoryPage from '@/modules/manager/pages/InventoryPage'
+import TablesPage from '@/modules/manager/pages/TablesPage'
+import QrPrintPage from '@/modules/manager/pages/QrPrintPage'
+import StaffPage from '@/modules/manager/pages/StaffPage'
+import ActivityLogPage from '@/modules/manager/pages/ActivityLogPage'
 
 export const router = createBrowserRouter([
   {
