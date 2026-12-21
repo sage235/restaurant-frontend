@@ -15,7 +15,7 @@ import { PUBLIC_URL } from '@/config/env'
 import { toast } from '@/store/toast.store'
 import { formatDate } from '@/utils/format'
 
-export const tableUrl = (table) => `${PUBLIC_URL}/t/${table.qrToken}`
+const tableUrl = (table) => `${PUBLIC_URL}/t/${table.qrToken}`
 
 export default function TablesPage() {
   const queryClient = useQueryClient()

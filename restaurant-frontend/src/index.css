@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbf6ee;
+  --color-card: #fffdf9;
+  --color-ink: #1f1a16;
+  --color-muted: #6f6359;
+  --color-line: #e6dac8;
+  --color-paprika: #c84b28;
+  --color-paprika-dark: #a63a1c;
+  --color-saffron: #f0b429;
+  --color-espresso: #261c16;
+  --color-espresso-card: #34271f;
+  --color-slot: #efe5d5;
+
+  --font-display: "Fraunces", "Georgia", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}

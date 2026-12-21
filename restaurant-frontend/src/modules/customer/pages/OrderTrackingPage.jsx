@@ -10,14 +10,12 @@ import PriceTag from '@/components/shared/PriceTag'
 import { cancelOrder } from '@/api/order.api'
 import { getErrorMessage } from '@/api/errors'
 import { ORDER_TYPE_LABELS } from '@/constants/orderStatus'
+import { useAuth } from '@/hooks/useAuth'
 import { useOrderTracking } from '@/hooks/useOrderTracking'
 import { toast } from '@/store/toast.store'
 import { formatPrice } from '@/utils/format'
 import DeliveryCodeCard from '@/modules/customer/components/DeliveryCodeCard'
 import PaymentNotice from '@/modules/customer/components/PaymentNotice'
-
- <PaymentNotice order={order} />
-        {order.orderType === 'DELIVERY' && order.status === 'READY' && <DeliveryCodeCard orderId={order.id} />}
 
 function useNow(intervalMs) {
   const [now, setNow] = useState(() => Date.now())
@@ -60,6 +58,7 @@ function TrackingSkeleton() {
 export default function OrderTrackingPage() {
   const { id } = useParams()
   const { state } = useLocation()
+  const { user } = useAuth()
   const queryClient = useQueryClient()
   const now = useNow(30_000)
   const { order, canTry, guestPhone, isPending, isError, error, refetch, live, lastMessage, queryKey } =
@@ -113,7 +112,7 @@ export default function OrderTrackingPage() {
         <div>
           <p className="text-sm text-muted">
             Order <b className="text-ink">{order.orderNumber}</b> · {ORDER_TYPE_LABELS[order.orderType]}
-            {order.tableId ? '' : ''}
+            {order.tableNumber ? ` · Table ${order.tableNumber}` : ''}
           </p>
           <h1 className="mt-1 text-4xl font-semibold">{headline(order)}</h1>
           {minutesLeft !== null && (
@@ -133,6 +132,9 @@ export default function OrderTrackingPage() {
         ) : (
           <OrderTimeline status={order.status} orderType={order.orderType} />
         )}
+
+        <PaymentNotice order={order} />
+        {order.orderType === 'DELIVERY' && order.status === 'READY' && <DeliveryCodeCard orderId={order.id} />}
 
         <section className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5">
           <div className="flex items-center justify-between">
@@ -181,16 +183,8 @@ export default function OrderTrackingPage() {
             <p className="text-sm text-muted">You can cancel until the restaurant confirms your order.</p>
           </div>
         )}
-      </div>
-    )
-  }
 
-   Order <b className="text-ink">{order.orderNumber}</b> · {ORDER_TYPE_LABELS[order.orderType]}
-            {order.tableNumber ? ` · Table ${order.tableNumber}` : ''}
-
-  return <main className="mx-auto max-w-2xl px-5 pb-10 pt-8">{body}</main>
-
-          {user &&
+        {user &&
           order.customerId != null &&
           String(order.customerId) === String(user.id) &&
           ['SERVED', 'PICKED_UP', 'DELIVERED', 'COMPLETED'].includes(order.status) && (
@@ -201,4 +195,9 @@ export default function OrderTrackingPage() {
               Rate your meal
             </Link>
           )}
+      </div>
+    )
+  }
+
+  return <main className="mx-auto max-w-2xl px-5 pb-10 pt-8">{body}</main>
 }

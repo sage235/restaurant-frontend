@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import Button from '@/components/ui/Button'
+import Select from '@/components/ui/Select'
 import Skeleton from '@/components/ui/Skeleton'
 import EmptyState from '@/components/shared/EmptyState'
 import ErrorState from '@/components/shared/ErrorState'
@@ -62,21 +63,13 @@ export default function ActivityLogPage() {
       <h1 className="text-4xl font-semibold">Activity log</h1>
 
       <div className="flex flex-wrap items-center gap-3">
-        <label className="sr-only" htmlFor="activity-type">
-          Type
-        </label>
-        <select
-          id="activity-type"
-          value={entityType}
-          onChange={(e) => pick(setEntityType)(e.target.value)}
-          className="min-h-11 rounded-xl border-2 border-line bg-card px-3 outline-none focus:border-paprika"
-        >
+        <Select label="Type" hideLabel value={entityType} onChange={(e) => pick(setEntityType)(e.target.value)}>
           {TYPES.map(([value, label]) => (
             <option key={value} value={value}>
               {label}
             </option>
           ))}
-        </select>
+        </Select>
         <div role="group" aria-label="Time range" className="flex gap-2">
           {Object.entries(RANGES).map(([key, r]) => (
             <button
@@ -133,11 +126,3 @@ export default function ActivityLogPage() {
     </main>
   )
 }
-
-        <Select label="Type" hideLabel value={entityType} onChange={(e) => pick(setEntityType)(e.target.value)}>
-          {TYPES.map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </Select>

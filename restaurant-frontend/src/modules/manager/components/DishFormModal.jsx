@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import Modal from '@/components/ui/Modal'
+import Select from '@/components/ui/Select'
 import DishImage from '@/components/shared/DishImage'
 import { createMenuItem, updateMenuItem } from '@/api/menu.api'
 import { getErrorMessage } from '@/api/errors'
@@ -60,26 +61,14 @@ function DishForm({ dish, defaultCategoryId, onDone }) {
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
       <Input label="Name" value={form.name} onChange={set('name')} error={errors.name} maxLength={120} autoFocus />
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="dish-category" className="text-sm font-bold">
-          Category
-        </label>
-        <select
-          id="dish-category"
-          value={form.categoryId}
-          onChange={set('categoryId')}
-          aria-invalid={Boolean(errors.categoryId)}
-          className="min-h-12 rounded-xl border-2 border-line bg-card px-3 outline-none focus:border-paprika"
-        >
-          <option value="">Choose a category</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
-        {errors.categoryId && <p role="alert" className="text-sm font-bold text-paprika">{errors.categoryId}</p>}
-      </div>
+      <Select label="Category" value={form.categoryId} onChange={set('categoryId')} error={errors.categoryId}>
+        <option value="">Choose a category</option>
+        {categories.map((c) => (
+          <option key={c.id} value={c.id}>
+            {c.name}
+          </option>
+        ))}
+      </Select>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="dish-description" className="text-sm font-bold">
           Description (optional)
@@ -125,12 +114,3 @@ export default function DishFormModal({ open, dish, defaultCategoryId, onClose }
     </Modal>
   )
 }
-
-      <Select label="Category" value={form.categoryId} onChange={set('categoryId')} error={errors.categoryId}>
-        <option value="">Choose a category</option>
-        {categories.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.name}
-          </option>
-        ))}
-      </Select>

@@ -34,17 +34,15 @@ export function useOrderTracking(orderId, initialOrder) {
   const order = query.data
   const { refetch } = query
 
-   const { status: socketStatus, connectionCount } = useTopic(order ? topics.order(orderId) : null, (payload) => {
+  const { status: socketStatus, connectionCount } = useTopic(order ? topics.order(orderId) : null, (payload) => {
     setLastMessage(payload.message)
     queryClient.invalidateQueries({ queryKey })
     queryClient.invalidateQueries({ queryKey: ['delivery-code', String(orderId)] })
   })
 
-  const { status: socketStatus, connectionCount } = useTopic(order ? topics.order(orderId) : null, (payload) => {
-    setLastMessage(payload.message)
-    queryClient.invalidateQueries({ queryKey })
-  })
-  socketUp.current = socketStatus === 'connected'
+  useEffect(() => {
+    socketUp.current = socketStatus === 'connected'
+  }, [socketStatus])
 
   // Anything that happened between the first fetch and the socket connecting, or while it was
   // down, is picked up by a refetch whenever the connection count goes up.

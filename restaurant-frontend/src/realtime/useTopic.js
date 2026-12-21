@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef } from 'react'
-import { WebSocketContext } from '@/realtime/WebSocketProvider'
+import { WebSocketContext } from '@/realtime/webSocketContext'
 
 // Pass destination = null to stay unsubscribed (for example until the order has loaded).
 export function useTopic(destination, onMessage) {

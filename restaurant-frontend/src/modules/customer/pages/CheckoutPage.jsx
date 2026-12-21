@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useMutation } from '@tanstack/react-query'
 import Button from '@/components/ui/Button'
@@ -38,19 +38,19 @@ export default function CheckoutPage() {
   const [phone, setPhone] = useState(savedContact.phone)
   const [address, setAddress] = useState('')
   const [errors, setErrors] = useState({})
-  const placed = useRef(false) // stops the "cart is empty" redirect firing after a successful order
+  const [placed, setPlaced] = useState(false) // stops the "cart is empty" redirect firing after a successful order
 
   const place = useMutation({
     mutationFn: createOrder,
     onSuccess: (order) => {
-      placed.current = true
+      setPlaced(true)
       if (!isAuthenticated) addGuestOrder(order, { name: name.trim(), phone: normalizePhone(phone) })
       clearCart()
       navigate(`/orders/${order.id}`, { replace: true, state: { order } })
     },
   })
 
-  if (placed.current) return null
+  if (placed) return null
   if (isEmpty || hasUnavailable) return <Navigate to="/cart" replace />
 
   function validate() {

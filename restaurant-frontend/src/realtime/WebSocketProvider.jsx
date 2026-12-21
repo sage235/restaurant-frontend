@@ -1,7 +1,6 @@
-import { createContext, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createStompClient } from '@/realtime/stompClient'
-
-export const WebSocketContext = createContext(null)
+import { WebSocketContext } from '@/realtime/webSocketContext'
 
 export default function WebSocketProvider({ children }) {
   const clientRef = useRef(null)

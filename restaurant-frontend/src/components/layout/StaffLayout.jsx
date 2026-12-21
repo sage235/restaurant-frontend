@@ -2,9 +2,6 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import NotificationBell from '@/components/layout/NotificationBell'
 
-          {actions}
-          <NotificationBell />
-
 // Shared frame for the staff screens. `live` shows the connection dot; leave it undefined to hide it.
 export default function StaffLayout({ title, dark = false, live, actions, children }) {
   const { user, logout } = useAuth()
@@ -26,6 +23,7 @@ export default function StaffLayout({ title, dark = false, live, actions, childr
         </div>
         <div className="flex flex-wrap items-center gap-4">
           {actions}
+          <NotificationBell />
           <span className={`hidden text-sm sm:inline ${dark ? 'text-cream/60' : 'text-muted'}`}>{user?.phone}</span>
           <button
             onClick={() => {

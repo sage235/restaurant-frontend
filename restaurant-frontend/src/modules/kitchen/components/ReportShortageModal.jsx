@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import Modal from '@/components/ui/Modal'
+import Select from '@/components/ui/Select'
 import { reportShortage, restockItem } from '@/api/inventory.api'
 import { getErrorMessage } from '@/api/errors'
 import { useMenuItems } from '@/hooks/useMenu'
@@ -22,7 +23,10 @@ export default function ReportShortageModal({ open, onClose }) {
 
   const available = items.filter((i) => i.available)
   const unavailable = items.filter((i) => !i.available)
-  const refreshMenu = () => queryClient.invalidateQueries({ queryKey: ['menu-items'] })
+  const refreshMenu = () => {
+    queryClient.invalidateQueries({ queryKey: ['menu-items'] })
+    queryClient.invalidateQueries({ queryKey: ['inventory'] })
+  }
 
   const report = useMutation({
     mutationFn: () => reportShortage(itemId, reason.trim()),
@@ -34,11 +38,6 @@ export default function ReportShortageModal({ open, onClose }) {
     },
     onError: (e) => toast.error(getErrorMessage(e)),
   })
-
-    const refreshMenu = () => {
-    queryClient.invalidateQueries({ queryKey: ['menu-items'] })
-    queryClient.invalidateQueries({ queryKey: ['inventory'] })
-  }
 
   const restock = useMutation({
     mutationFn: restockItem,
@@ -57,24 +56,14 @@ export default function ReportShortageModal({ open, onClose }) {
   return (
     <Modal open={open} onClose={onClose} title="Report a shortage">
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="shortage-item" className="text-sm font-bold">
-            Dish
-          </label>
-          <select
-            id="shortage-item"
-            value={itemId}
-            onChange={(e) => setItemId(e.target.value)}
-            className="min-h-12 rounded-xl border-2 border-line bg-card px-3 outline-none focus:border-paprika"
-          >
-            <option value="">Choose a dish</option>
-            {available.map((i) => (
-              <option key={i.id} value={i.id}>
-                {i.name}
-              </option>
-            ))}
-          </select>
-        </div>
+        <Select label="Dish" value={itemId} onChange={(e) => setItemId(e.target.value)}>
+          <option value="">Choose a dish</option>
+          {available.map((i) => (
+            <option key={i.id} value={i.id}>
+              {i.name}
+            </option>
+          ))}
+        </Select>
         <Input label="Reason" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={255} />
         <div className="flex flex-wrap gap-2">
           {QUICK_REASONS.map((r) => (
@@ -119,12 +108,3 @@ export default function ReportShortageModal({ open, onClose }) {
     </Modal>
   )
 }
-
-        <Select label="Dish" value={itemId} onChange={(e) => setItemId(e.target.value)}>
-          <option value="">Choose a dish</option>
-          {available.map((i) => (
-            <option key={i.id} value={i.id}>
-              {i.name}
-            </option>
-          ))}
-        </Select>
