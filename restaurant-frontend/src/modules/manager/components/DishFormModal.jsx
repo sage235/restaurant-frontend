@@ -125,3 +125,12 @@ export default function DishFormModal({ open, dish, defaultCategoryId, onClose }
     </Modal>
   )
 }
+
+      <Select label="Category" value={form.categoryId} onChange={set('categoryId')} error={errors.categoryId}>
+        <option value="">Choose a category</option>
+        {categories.map((c) => (
+          <option key={c.id} value={c.id}>
+            {c.name}
+          </option>
+        ))}
+      </Select>
