@@ -189,4 +189,16 @@ export default function OrderTrackingPage() {
             {order.tableNumber ? ` · Table ${order.tableNumber}` : ''}
 
   return <main className="mx-auto max-w-2xl px-5 pb-10 pt-8">{body}</main>
+
+          {user &&
+          order.customerId != null &&
+          String(order.customerId) === String(user.id) &&
+          ['SERVED', 'PICKED_UP', 'DELIVERED', 'COMPLETED'].includes(order.status) && (
+            <Link
+              to={`/orders/${order.id}/review`}
+              className="inline-flex min-h-12 items-center self-start rounded-full border-2 border-ink px-7 font-bold hover:bg-ink/5"
+            >
+              Rate your meal
+            </Link>
+          )}
 }
