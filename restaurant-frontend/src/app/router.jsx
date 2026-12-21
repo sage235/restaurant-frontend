@@ -30,6 +30,8 @@ import TablesPage from '@/modules/manager/pages/TablesPage'
 import QrPrintPage from '@/modules/manager/pages/QrPrintPage'
 import StaffPage from '@/modules/manager/pages/StaffPage'
 import ActivityLogPage from '@/modules/manager/pages/ActivityLogPage'
+import OrderHistoryPage from '@/modules/customer/pages/OrderHistoryPage'
+import ReviewPage from '@/modules/customer/pages/ReviewPage'
 
 export const router = createBrowserRouter([
   {
