@@ -133,3 +133,11 @@ export default function ActivityLogPage() {
     </main>
   )
 }
+
+        <Select label="Type" hideLabel value={entityType} onChange={(e) => pick(setEntityType)(e.target.value)}>
+          {TYPES.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </Select>
