@@ -54,4 +54,15 @@ export default function CustomerLayout() {
       {showBar && <BottomCartBar />}
     </div>
   )
+
+              ) : (
+              <>
+                <NavLink to="/account/orders" className="hover:text-paprika">
+                  My orders
+                </NavLink>
+                <button onClick={logout} className="underline hover:text-paprika">
+                  Sign out
+                </button>
+              </>
+            )}
 }
