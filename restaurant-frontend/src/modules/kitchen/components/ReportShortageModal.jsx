@@ -119,3 +119,12 @@ export default function ReportShortageModal({ open, onClose }) {
     </Modal>
   )
 }
+
+        <Select label="Dish" value={itemId} onChange={(e) => setItemId(e.target.value)}>
+          <option value="">Choose a dish</option>
+          {available.map((i) => (
+            <option key={i.id} value={i.id}>
+              {i.name}
+            </option>
+          ))}
+        </Select>
