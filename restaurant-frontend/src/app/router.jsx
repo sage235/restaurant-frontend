@@ -101,4 +101,12 @@ export const router = createBrowserRouter([
       },
     ],
   },
+
+        {
+        element: <RoleRoute roles={[ROLES.CUSTOMER]} />,
+        children: [
+          { path: '/account/orders', element: <OrderHistoryPage /> },
+          { path: '/orders/:id/review', element: <ReviewPage /> },
+        ],
+      },
 ])
